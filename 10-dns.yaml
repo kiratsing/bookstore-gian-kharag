@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Bookstore DNS - Route 53 public hosted zone. Deploy BEFORE changing nameservers
+  at GoDaddy, then copy any records you need to keep (see README).
+
+Parameters:
+  DomainName:
+    Type: String
+    Description: Apex domain, e.g. example.org
+
+Resources:
+  HostedZone:
+    Type: AWS::Route53::HostedZone
+    Properties:
+      Name: !Ref DomainName
+      HostedZoneConfig:
+        Comment: Bookstore public zone
+
+Outputs:
+  HostedZoneId:
+    Value: !Ref HostedZone
+    Export:
+      Name: bookstore-HostedZoneId
+  DomainName:
+    Value: !Ref DomainName
+    Export:
+      Name: bookstore-DomainName
+  NameServers:
+    Description: Enter these four as custom nameservers at GoDaddy
+    Value: !Join [", ", !GetAtt HostedZone.NameServers]

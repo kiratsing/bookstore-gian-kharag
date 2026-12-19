@@ -1,0 +1,43 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Bookstore email - SES domain identity with Easy DKIM records and a DMARC record.
+  Mail is sent FROM orders@<domain> with Reply-To set to the non-profit's Gmail.
+  Deploy after the nameserver change. Production access is a separate console request.
+
+Parameters:
+  DmarcReportEmail:
+    Type: String
+    Description: Where DMARC aggregate reports go (the non-profit's Gmail)
+
+Resources:
+  DomainIdentity:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: !ImportValue bookstore-DomainName
+      DkimSigningAttributes:
+        NextSigningKeyLength: RSA_2048_BIT
+
+  DkimRecords:
+    Type: AWS::Route53::RecordSetGroup
+    Properties:
+      HostedZoneId: !ImportValue bookstore-HostedZoneId
+      RecordSets:
+        - Name: !GetAtt DomainIdentity.DkimDNSTokenName1
+          Type: CNAME
+          TTL: "1800"
+          ResourceRecords: [!GetAtt DomainIdentity.DkimDNSTokenValue1]
+        - Name: !GetAtt DomainIdentity.DkimDNSTokenName2
+          Type: CNAME
+          TTL: "1800"
+          ResourceRecords: [!GetAtt DomainIdentity.DkimDNSTokenValue2]
+        - Name: !GetAtt DomainIdentity.DkimDNSTokenName3
+          Type: CNAME
+          TTL: "1800"
+          ResourceRecords: [!GetAtt DomainIdentity.DkimDNSTokenValue3]
+        - Name: !Sub
+            - _dmarc.${Domain}
+            - Domain: !ImportValue bookstore-DomainName
+          Type: TXT
+          TTL: "1800"
+          ResourceRecords:
+            - !Sub '"v=DMARC1; p=none; rua=mailto:${DmarcReportEmail}"'
