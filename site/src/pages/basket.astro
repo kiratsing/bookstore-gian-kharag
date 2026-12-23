@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Your basket" noindex>
+  <div class="wrap page">
+    <h1>Your basket</h1>
+    <p id="notice" role="status"></p>
+    <div id="empty" hidden>
+      <p>Your basket is empty.</p>
+      <a class="button" href="/">Browse books</a>
+    </div>
+    <div class="basket" id="full" hidden>
+      <div>
+        <div id="lines"></div>
+        <a class="continue" href="/">Continue shopping</a>
+      </div>
+      <aside class="summary" aria-label="Order summary">
+        <div class="subtotal"><span>Subtotal</span><span id="subtotal"></span></div>
+        <div class="note" id="shipping-note"></div>
+        <div class="bar"><div id="shipping-bar"></div></div>
+        <div class="muted">
+          You enter your address, pick shipping and see tax on the next page. All sales are final.
+        </div>
+        <button type="button" class="button wide" id="checkout">Check out</button>
+        <div id="problem" role="alert"></div>
+        <div class="secure">Secure payment by Stripe</div>
+      </aside>
+    </div>
+  </div>
+</Base>
+<script>
+  import '../scripts/basket.ts';
+</script>

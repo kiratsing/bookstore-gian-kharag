@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Book">
+  <div class="wrap book-page">
+    <a class="back" href="/">← All books</a>
+    <div class="book" id="book"></div>
+  </div>
+</Base>
+<script>
+  import '../scripts/book.ts';
+</script>

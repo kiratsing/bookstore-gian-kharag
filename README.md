@@ -116,3 +116,20 @@ aws cloudformation deploy --stack-name bookstore-email \
 
 - [ ] Create the repo in an org the non-profit owns, and add yourself as admin
 - [ ] Add the `AWS_DEPLOY_ROLE_ARN` repo variable from the bootstrap output
+
+## Storefront (`site/`)
+
+An Astro site in the Library design. It needs Node 22.23.4 or later.
+
+```bash
+cd site
+npm install
+npm run dev      # http://localhost:4321, with sample books
+npm test
+npm run check    # types
+npm run build    # writes dist/
+```
+
+- **Books** come from `/data/catalog.json`. The format and sheet columns are in [docs/catalog-format.md](docs/catalog-format.md). The sample books are served by `npm run dev` only and are never part of a build.
+- **Checkout** needs `PUBLIC_CHECKOUT_URL` at build time (see `site/.env.example`). Without it, the basket says checkout isn't open yet.
+- **Deploying:** there's no workflow yet. Until the sync has written a catalog, a deployed site shows an error where the books go. When you upload `dist/` with `--delete`, add `--exclude "data/*"`, or it deletes the live catalog.
