@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base>
+  <section class="hero-band" id="hero-band">
+    <div class="wrap hero" id="hero"></div>
+  </section>
+  <section class="wrap shelf" aria-label="Books">
+    <div class="filters">
+      <div class="categories" id="categories" role="group" aria-label="Categories"></div>
+      <input id="search" type="search" aria-label="Search books" placeholder="Search title or author" />
+    </div>
+    <div class="grid" id="grid"></div>
+    <p id="status" role="status"></p>
+    <button type="button" class="button more" id="more" hidden>Show more books</button>
+  </section>
+</Base>
+<script>
+  import '../scripts/shop.ts';
+</script>
